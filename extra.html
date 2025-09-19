@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+
+body{
+    background-color: aquamarine;
+}
+        .main-container{
+            width:100%;
+            height: 70%;
+            background-color: aqua;
+
+        }
+.features {
+    position: relative;
+    background-color: #111;
+    padding: 60px 40px;
+    color: white;
+    text-align: center;
+}
+
+.features-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.feature-item i {
+    width: 80px;
+    height: 80px;
+    font-size: 40px;
+    color: #ff0000; 
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+    border: 1px solid rgb(131, 91, 91);
+    border-radius: 50%;
+    padding: 15px;
+}
+
+.feature-item p {
+    font-size: 18px;
+    color: #ccc;
+}
+
+.curve-top,
+.curve-bottom {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.curve-top svg,
+.curve-bottom svg {
+    display: block;
+    width: 100%;
+    height: 100px;
+}
+
+
+
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+    <section class="features">
+    <!-- Top curve -->
+    <div class="curve-top">
+        <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#111" d="M0,100 C720,0 720,0 1440,100 L1440,0 L0,0 Z"></path>
+        </svg>
+    </div>
+
+    <div class="features-container">
+        <!-- 1 -->
+        <div class="feature-item">
+            <i class="fa-solid fa-computer"></i>
+            <p>Advanced workstation protection</p>
+        </div>
+        <!-- 2 -->
+        <div class="feature-item">
+            <i class="fas fa-viruses"></i>
+            <p>Two antivirus engines</p>
+        </div>
+        <!-- 3 -->
+        <div class="feature-item">
+            <i class="fa-solid fa-file"></i>
+            <p>SafeStorage mechanism</p>
+        </div>
+        <!-- 4 -->
+        <div class="feature-item">
+            <i class="fas fa-user-shield"></i>
+            <p>Access control</p>
+        </div>
+        <!-- 5 -->
+        <div class="feature-item">
+            <i class="fas fa-fire"></i>
+            <p>Two-way firewall</p>
+        </div>
+        <!-- 6 -->
+        <div class="feature-item">
+            <i class="fas fa-lock"></i>
+            <p>Security management</p>
+        </div>
+    </div>
+
+    <!-- Bottom curve -->
+    <div class="curve-bottom">
+        <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#111" d="M0,0 C720,100 920,100 1440,0 L1440,100 L0,100 Z"></path>
+        </svg>
+    </div>
+</section>
+</div>
+
+</body>
+</html>

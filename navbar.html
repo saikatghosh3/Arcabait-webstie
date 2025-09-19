@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <style>
+   .navbar {
+    background-color: #151515;
+    padding: 0 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.navbar.sticky {
+    background-color: rgba(21, 21, 21, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 15px 0;
+}
+
+.logo a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.menu li {
+    position: relative;
+}
+
+.menu > li {
+    margin-left: 30px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: white;
+    padding: 15px 0;
+    display: inline-block;
+    position: relative;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+/* Line animation effect for regular menu items */
+.menu > li > a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    width: 0%;
+    height: 2px;
+    background-color: #e81717;
+    transition: width 0.3s ease;
+}
+
+.menu > li > a:hover::after {
+    width: 100%;
+}
+
+/* Products button special styling */
+.menu > li.products > a {
+    border: 1px solid white;
+    border-radius: 15px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.menu > li.products > a::after {
+    display: none; /* Remove line effect for products */
+}
+
+.menu > li.products > a:hover {
+    border-color: #e81717;
+    color: #e81717;
+}
+
+.menu > li.products > a span.arrow,
+.menu > li.contact > a span.arrow {
+    margin-left: 8px;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.menu > li.products:hover > a span.arrow,
+.menu > li.contact:hover > a span.arrow {
+    transform: rotate(180deg);
+}
+
+/* Contact dropdown styling */
+.menu > li.contact > a {
+    position: relative;
+}
+
+/* Dropdown Styles */
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    list-style: none;
+    padding: 0;
+    min-width: 250px;
+    z-index: 1001;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    margin-top: 5px;
+}
+
+.products .dropdown {
+    left: -50px; /* Adjust positioning for products dropdown */
+}
+
+.contact .dropdown {
+    right: 0;
+    left: auto; /* Align contact dropdown to the right */
+}
+
+.dropdown li {
+    padding: 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown li:last-child {
+    border-bottom: none;
+}
+
+.dropdown a {
+    padding: 12px 20px;
+    display: block;
+    color: #333;
+    text-decoration: none;
+    background-color: white;
+    transition: all 0.3s ease;
+    font-weight: 400;
+}
+
+.dropdown a:hover {
+    color: #e81717;
+    background-color: #f8f8f8;
+}
+
+.menu li:hover > .dropdown {
+    display: block;
+    animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#">
+                    <img src="https://via.placeholder.com/120x40/ffffff/000000?text=ARCABIT" alt="Arcabit Logo" style="height:40px; width:auto;">
+                </a>
+            </div>
+            <ul class="menu">
+                <li class="products">
+                    <a href="#">Products <span class="arrow"><i class="fa-solid fa-angle-down"></i></span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">Arcabit Home Security</a></li>
+                        <li><a href="#">Arcabit Internet Security</a></li>
+                        <li><a href="#">Arcabit Endpoint Security</a></li>
+                        <li><a href="#">Arcabit Small Office Security</a></li>
+                        <li><a href="#">Arcabit Safe School</a></li>
+                        <li><a href="#">Arcabit Server</a></li>
+                        <li><a href="#">Arcabit Android Antivirus</a></li>
+                        <li><a href="#">OEM versions</a></li>
+                        <li><a href="#">Arcabit Online Scanner</a></li>
+                        <li><a href="#">Arcabit Specifications</a></li>
+                        <li><a href="#">Product comparison</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Downloads</a></li>
+                <li><a href="#">Business</a></li>
+                <li><a href="#">Home and small business</a></li>
+                <li><a href="#">Education</a></li>
+                <li><a href="#">Offices</a></li>
+                <li class="contact">
+                    <a href="#">Contact <span class="arrow"><i class="fa-solid fa-angle-down"></i></span></a>
+                    <ul class="dropdown">
+                        <li><a href="#">All contacts</a></li>
+                        <li><a href="#">Support and guides</a></li>
+                        <li><a href="#">Partners</a></li>
+                        <li><a href="#">Career</a></li>
+                        <li><a href="#">About the company</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact form</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Store</a></li>
+            </ul>
+        </div>
+    </nav>
+
+<script>
+
+    // Sticky navbar functionality
+window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    
+    if (window.scrollY > 100) {
+        navbar.classList.add('sticky');
+    } else {
+        navbar.classList.remove('sticky');
+    }
+});
+
+</script>
+
+</body>
+</html>

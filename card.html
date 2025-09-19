@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Protective Functions — 3D Flip</title>
+
+  <style>
+.protective-functions {
+  background-color: #f1ebeb;
+  padding: 60px 40px;
+  color: #161515;
+  text-align: center;
+}
+
+.protective-functions h2 {
+  font-size: 34px;
+  margin-bottom: 40px;
+  font-weight: 300;
+  padding: 5px;
+}
+
+/* ====== Grids ====== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+.big-cards {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 50px;
+}
+.small-cards {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ====== Flip Card ====== */
+.flip-card {
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  height: 600px;
+  overflow: visible;
+}
+.big-card {
+  height: 550px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  will-change: transform;
+}
+
+/* Flip trigger */
+.flip-card:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+/* ====== Faces ====== */
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: transform 0.6s ease;
+}
+
+/* Front face */
+.flip-front {
+  background-color: #f4eeee;
+  transform: rotateY(0deg) translateZ(12px);
+}
+
+/* Back face */
+.flip-back {
+  background-color: rgb(227,30,36);
+  color: #ccc;
+  font-size: 14px;
+  text-align: center;
+  transform: rotateY(180deg) translateZ(12px);
+}
+
+/* ====== Layered 3D movement ====== */
+/* Both front and back content float slightly with scale on hover */
+.flip-front > *,
+.flip-back > * {
+  transform: translateZ(8px) scale(1);
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+/* On hover, content subtly moves forward and scales a tiny bit */
+.flip-card:hover .flip-front > * {
+  transform: translateZ(20px) scale(1.03);
+}
+
+.flip-card:hover .flip-back > * {
+  transform: translateZ(20px) scale(1.03);
+}
+
+/* Icons and text styling */
+.flip-front i {
+  font-size: 40px;
+  color: #ff0000;
+  margin-bottom: 10px;
+}
+.flip-front p {
+  font-size: 25px;
+}
+
+/* Optional: responsive tweaks */
+@media (max-width: 1200px) {
+  .card-grid,
+  .small-cards { grid-template-columns: repeat(3, 1fr); }
+  .big-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .card-grid,
+  .small-cards,
+  .big-cards { grid-template-columns: repeat(1, 1fr); }
+  .flip-card, .big-card { height: 420px; }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ===================== First Section (4 per row) ===================== -->
+  <section class="protective-functions">
+    <h2>The main protective functions of the package</h2>
+    <div class="card-grid">
+      <!-- Card 1 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-file"></i>
+            <p>File  Protection</p>
+          </div>
+          <div class="flip-back">
+            <p>It monitors all files used in the system in real time, including those opened, modified, and created by the user, as well as those processed by applications running in the background. Intelligent scanning mechanisms ensure optimal use of system resources and adapt the load to the user's needs.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-regular fa-envelope"></i>
+            <p>Mail protection</p>
+          </div>
+          <div class="flip-back">
+            <p>It checks email before it even arrives in the inbox or is sent. Behavioral heuristics targeting the characteristics of email-borne threats prevent even the newest, unanalyzed threats from entering the system.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fas fa-shield-alt"></i>
+            <p>Anti-spam filter</p>
+          </div>
+          <div class="flip-back">
+            <p>An intelligent and autonomous filter marks unwanted messages, allowing the user to create simple rules to clear the inbox of junk messages.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fas fa-viruses"></i>
+            <p>Browser protection</p>
+          </div>
+          <div class="flip-back">
+            <p>It monitors all content and objects processed during web browsing. Thanks to multi-threaded scanning mechanisms, it doesn't affect the speed of web pages or file transfers.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-laptop"></i>
+            <p>Firewall</p>
+          </div>
+          <div class="flip-back">
+            <p>A barrier against all types of network attacks. It allows you to create network and computer access rules for selected applications and network protocols.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-laptop-code"></i>
+            <p>Acess control/parental control</p>
+          </div>
+          <div class="flip-back">
+            <p>It allows you to define rules for accessing websites based on both their addresses and content. It offers a set of pre-defined rules for blocking access to inappropriate content. It allows you to track browsing history and block or allow them on an ongoing basis. It operates based on settings defined individually for each system user.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-laptop-medical"></i>
+            <p>safe bowser</p>
+          </div>
+          <div class="flip-back">
+            <p>It ensures a high level of security when using online resources, especially during banking, payment, and sensitive data transactions. It prevents situations in which sensitive data could fall into the wrong hands.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-brands fa-usb"></i>
+            <p>USB device control</p>
+          </div>
+          <div class="flip-back">
+            <p>Controls the flow of data via USB devices (drives, network cards, printers). Allows you to block access to selected devices based on the logged-in user.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 9 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-file-prescription"></i>
+            <p>Encrypted drives- secure storage for your data</p>
+          </div>
+          <div class="flip-back">
+            <p>If you have particularly important data and want to store it securely without fear of unauthorized access, encrypted drives are the tool for you. This module allows you to create multiple virtual, encrypted drives of selected capacity, password-protected against unauthorized access..</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 10 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-cloud"></i>
+            <p>Cloud Protection</p>
+          </div>
+          <div class="flip-back">
+            <p>It multiplies the effectiveness of protection thanks to access to constantly updated Arcabit cloud resources. It allows for reputation analysis of running processes and threat analysis based on knowledge stored in the cloud.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 11 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-brands fa-windows"></i>
+            <p>Registry protection</p>
+          </div>
+          <div class="flip-back">
+            <p>Monitors changes in registry areas critical to system operation. Detects threats installed in the system registry.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 12 -->
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fas fa-viruses"></i>
+            <p>Roundkick edr</p>
+          </div>
+          <div class="flip-back">
+            <p>It leverages the potential of all Arcabit protection mechanisms and analyzes application behavior across various areas of their interaction with the system and the network. This allows for a response to new threats within seconds.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== Second Section (3 big, then 4 small) ===================== -->
+  <section class="protective-functions">
+    <h2>Security management tools</h2>
+
+    <!-- Top row: 3 bigger cards -->
+    <div class="card-grid big-cards">
+      <div class="flip-card big-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-file-import"></i>
+            <p>Safe storage</p>
+          </div>
+          <div class="flip-back">
+            <p>Arcabit's innovative technology protects sensitive data (various types of documents, image files, databases, spreadsheets, etc.) from unwanted modification, encryption, destruction, or deletion by malware (ransomware), as well as accidental user action.
+            SafeStorage stores the original content of documents, photos, and other important user files, regardless of how they are modified or deleted.
+            SafeStorage has repeatedly demonstrated its effectiveness in protecting and recovering data encrypted by threats such as Cryptolocker—malware that encrypts data and demands a.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card big-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-hard-drive"></i>
+            <p>Backup</p>
+          </div>
+          <div class="flip-back">
+            <p>It allows you to automatically create backups of user-specified files and folders according to a predefined schedule. It offers predefined sets of file types (documents, image files, audio files, etc.) and the ability to create full or incremental backups.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card big-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-folder-open"></i>
+            <p>system audit</p>
+          </div>
+          <div class="flip-back">
+            <p>It allows you to generate a detailed system report. The report can be sent directly to Arcabit's Technical Support Department and analyzed by computer security specialists.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom row: 4 smaller cards -->
+    <div class="card-grid small-cards">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-bars"></i>
+            <p>Process manager</p>
+          </div>
+          <div class="flip-back">
+            <p>It allows you to manage processes running in the system. It also provides access to reputation data for running applications.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-regular fa-clock"></i>
+            <p>Quarantine</p>
+          </div>
+          <div class="flip-back">
+            <p>Secure storage of suspicious files. Files identified by the program as malicious or potentially malicious can be safely quarantined and sent to Arcabit for analysis.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-eraser"></i>
+            <p>System cleaing</p>
+          </div>
+          <div class="flip-back">
+            <p>Centralized control over your security settings.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <i class="fa-solid fa-compact-disc"></i>
+            <p>Arcabit Rescue Disc</p>
+          </div>
+          <div class="flip-back">
+            <p>Creates a CD/DVD or flash drive that allows you to boot your computer in the event of a system failure. It scans all resources and removes any potential infections..</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features with Curve</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+
+
+    <style>
+.features {
+    background-color: rgb(30,30,30);
+    padding: 60px 40px 80px 40px;
+    color: white;
+    text-align: center;
+    position: relative;
+    /* clip-path: polygon(0 0%, 40% 0%, 50% 16%, 61% 0%, 100% 0%, 100% 85%, 60% 85%, 50% 100%, 40% 85%, 0 85%); */
+ clip-path: polygon(
+  0 0%,        /* Point 1: top-left corner */
+  45% 0%,      /* Point 2: top edge before curve starts */
+  50% 5%,      /* Point 3: top V’s bottom tip */
+  55% 0%,      /* Point 4: top edge after curve ends */
+  100% 0%,     /* Point 5: top-right corner */
+  100% 95%,    /* Point 6: bottom-right before curve starts */
+  55% 95%,     /* Point 7: bottom edge after curve ends (right side) */
+  50% 100%,    /* Point 8: bottom V’s bottom tip */
+  45% 95%,     /* Point 9: bottom edge before curve starts (left side) */
+  0 95%        /* Point 10: bottom-left before curve starts */
+);
+
+}
+
+.features-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-item i {
+    width: 80px;
+    height: 80px;
+    font-size: 40px;
+    color: #ff0000; 
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+    border: 1px solid rgb(131, 91, 91);
+    border-radius: 50%;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.feature-item i:hover {
+    transform: scale(1.1);
+}
+
+.feature-item p {
+    font-size: 18px;
+    color: #ccc;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .features-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .features {
+        padding: 40px 20px 60px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .features-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .feature-item i {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+        padding: 10px;
+    }
+    
+    .feature-item p {
+        font-size: 16px;
+    }
+}
+    </style>
+</head>
+<body>
+    <section class="features">
+        <div class="features-container">
+            <div class="feature-item">
+                <i class="fa-solid fa-computer"></i>
+                <p>Advanced workstation protection</p>
+            </div>
+            
+            <div class="feature-item">
+                <i class="fas fa-viruses"></i>
+                <p>Two antivirus engines</p>
+            </div>
+            
+            <div class="feature-item">
+                <i class="fa-solid fa-file"></i>
+                <p>SafeStorage mechanism</p>
+            </div>
+            
+            <div class="feature-item">
+                <i class="fas fa-user-shield"></i>
+                <p>Access control</p>
+            </div>
+            
+            <div class="feature-item">
+                <i class="fas fa-fire"></i>
+                <p>Two-way firewall</p>
+            </div>
+            
+            <div class="feature-item">
+                <i class="fas fa-lock"></i>
+                <p>Security management</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
